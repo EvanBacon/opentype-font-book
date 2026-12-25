@@ -1,8 +1,8 @@
 node_modules/
 .expo/
 dist/
-ios/
-android/
+/ios/
+/android/
 packages/expo-geist-mono-highlight/build/
 .DS_Store
 *.log
