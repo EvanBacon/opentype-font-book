@@ -1,0 +1,16 @@
+{
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "apple": {
+    "modules": [
+      "GeistMonoHighlightModule"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.geistmonohighlight.GeistMonoHighlightModule"
+    ]
+  }
+}

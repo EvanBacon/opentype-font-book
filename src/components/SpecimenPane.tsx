@@ -1,0 +1,512 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import {
+  OpenTypeText,
+  OpenTypeTextInput,
+  type FontPalette,
+  type ShapeStatsEvent,
+} from 'expo-geist-mono-highlight';
+import type { FontEntry } from '../data/catalog';
+import {
+  ensureFontLoaded,
+  ensurePlainMonoLoaded,
+  formatBytes,
+  preprocessFontText,
+} from '../utils/fontLoader';
+import { MacButton, MONO_UI, SYSTEM_UI, type MacTheme } from './MacChrome';
+
+const POINT_SIZES = [12, 14, 16, 18, 24, 32];
+
+interface SpecimenPaneProps {
+  font: FontEntry;
+  theme: MacTheme;
+  isWide: boolean;
+}
+
+export function SpecimenPane({ font, theme, isWide }: SpecimenPaneProps) {
+  const [text, setText] = useState(font.presets[0]?.text ?? '');
+  const [fontSize, setFontSize] = useState(font.defaultSize);
+  const [paletteIndex, setPaletteIndex] = useState<number>(theme.dark && font.stats.cpalPalettes >= 2 ? 1 : 0);
+  const [variations, setVariations] = useState<Record<string, number>>(() => {
+    const init: Record<string, number> = {};
+    for (const ax of font.stats.fvarAxes) {
+      init[ax.tag] = font.defaultVariations[ax.tag] ?? ax.default;
+    }
+    return init;
+  });
+  const [loadedFamily, setLoadedFamily] = useState<string | null>(null);
+  const [plainFamily, setPlainFamily] = useState<string | undefined>(undefined);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [shapeStats, setShapeStats] = useState<ShapeStatsEvent | null>(null);
+  const [editingMarkdown, setEditingMarkdown] = useState(false);
+
+  // Reset state whenever selected font changes
+  useEffect(() => {
+    setText(font.presets[0]?.text ?? '');
+    setFontSize(font.defaultSize);
+    setPaletteIndex(theme.dark && font.stats.cpalPalettes >= 2 ? 1 : 0);
+    const nextVars: Record<string, number> = {};
+    for (const ax of font.stats.fvarAxes) {
+      nextVars[ax.tag] = font.defaultVariations[ax.tag] ?? ax.default;
+    }
+    setVariations(nextVars);
+    setShapeStats(null);
+    setEditingMarkdown(false);
+  }, [font.id]);
+
+  // Sync default light/dark palette when desktop theme toggles (for 2-palette Light/Dark fonts)
+  useEffect(() => {
+    if (font.stats.cpalPalettes >= 2) {
+      setPaletteIndex(theme.dark ? 1 : 0);
+    }
+  }, [theme.dark, font.id]);
+
+  // Lazily load the selected OpenType font
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(null);
+    setLoadedFamily(null);
+
+    Promise.all([ensureFontLoaded(font), ensurePlainMonoLoaded()])
+      .then(([fam, plain]) => {
+        if (cancelled) return;
+        setLoadedFamily(fam);
+        setPlainFamily(plain);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setLoadError(err instanceof Error ? err.message : String(err));
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [font.id]);
+
+  const fontPalette: FontPalette = useMemo(() => {
+    if (font.stats.cpalPalettes <= 1) return 'normal';
+    if (paletteIndex === 0) return 'light';
+    if (paletteIndex === 1) return 'dark';
+    return paletteIndex;
+  }, [font.stats.cpalPalettes, paletteIndex]);
+
+  const renderedText = useMemo(
+    () => preprocessFontText(text, font.preprocess),
+    [text, font.preprocess]
+  );
+
+  const isVertical = font.writingMode === 'vertical-lr';
+  const canvasDark = font.stats.cpalPalettes >= 2 ? paletteIndex === 1 : theme.dark;
+  const canvasBg = canvasDark ? '#0D0D11' : '#FFFFFF';
+  const canvasFg = canvasDark ? '#F0F0F5' : '#141418';
+
+  const setAxisValue = (tag: string, val: number) => {
+    setVariations((prev) => ({ ...prev, [tag]: val }));
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* Preset & Action Strip */}
+      <View
+        style={[
+          styles.toolbar,
+          { borderBottomColor: theme.subtleBorder, backgroundColor: theme.surfaceBg },
+        ]}
+      >
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.toolbarScroll}
+        >
+          {font.presets.map((preset) => (
+            <MacButton
+              key={preset.label}
+              label={preset.label}
+              active={text === preset.text}
+              theme={theme}
+              compact
+              onPress={() => setText(preset.text)}
+            />
+          ))}
+          {isVertical && (
+            <MacButton
+              label={editingMarkdown ? 'Preview Render' : 'Edit Markdown'}
+              active={editingMarkdown}
+              theme={theme}
+              compact
+              onPress={() => setEditingMarkdown((v) => !v)}
+            />
+          )}
+          <MacButton
+            label="Reset"
+            theme={theme}
+            compact
+            onPress={() => setText(font.presets[0]?.text ?? '')}
+          />
+        </ScrollView>
+      </View>
+
+      {/* Live Interactive OpenType Specimen Canvas */}
+      <View
+        style={[
+          styles.canvasFrame,
+          {
+            backgroundColor: canvasBg,
+            borderBottomColor: theme.border,
+          },
+        ]}
+      >
+        {loading ? (
+          <View style={styles.centerOverlay}>
+            <ActivityIndicator size="small" color={canvasFg} />
+            <Text style={[styles.loadingText, { color: canvasFg }]}>
+              Loading {font.name} ({formatBytes(font.stats.sizeBytes)})...
+            </Text>
+          </View>
+        ) : loadError ? (
+          <View style={styles.centerOverlay}>
+            <Text style={[styles.errorText, { color: '#D32F2F' }]}>
+              Could not load font: {loadError}
+            </Text>
+          </View>
+        ) : loadedFamily ? (
+          isVertical ? (
+            editingMarkdown ? (
+              <TextInput
+                value={text}
+                onChangeText={setText}
+                multiline
+                autoCapitalize="none"
+                autoCorrect={false}
+                style={[
+                  styles.rawEditor,
+                  { color: canvasFg, fontFamily: MONO_UI, fontSize: 13.5 },
+                ]}
+              />
+            ) : (
+              <ScrollView
+                style={styles.canvasFill}
+                contentContainerStyle={styles.verticalCanvasContent}
+              >
+                <OpenTypeText
+                  fontFamily={loadedFamily}
+                  fontVariationSettings={variations}
+                  fontKerning={font.fontKerning}
+                  fontPalette={fontPalette}
+                  writingMode={font.writingMode}
+                  textOrientation={font.textOrientation}
+                  color={canvasFg}
+                  fontSize={fontSize}
+                  lineHeight={Math.round(fontSize * 1.45)}
+                  scrollEnabled={false}
+                  onShapeStats={setShapeStats}
+                  style={styles.verticalView}
+                >
+                  {renderedText}
+                </OpenTypeText>
+              </ScrollView>
+            )
+          ) : (
+            <OpenTypeTextInput
+              value={renderedText}
+              onChangeText={setText}
+              fontFamily={loadedFamily}
+              plainFontFamily={plainFamily}
+              fontVariationSettings={variations}
+              fontKerning={font.fontKerning}
+              fontPalette={fontPalette}
+              writingMode={font.writingMode}
+              textOrientation={font.textOrientation}
+              color={canvasFg}
+              fontSize={fontSize}
+              lineHeight={Math.round(fontSize * 1.5)}
+              editable
+              scrollEnabled
+              onShapeStats={setShapeStats}
+              style={styles.inputCanvas}
+            />
+          )
+        ) : null}
+      </View>
+
+      {/* Steve Jobs Font Controls + Get Info Inspector */}
+      <ScrollView
+        style={[styles.inspectorScroll, { backgroundColor: theme.windowBg }]}
+        contentContainerStyle={styles.inspectorContent}
+      >
+        {/* Point Size & CPAL Palette Row */}
+        <View style={styles.controlRow}>
+          <Text style={[styles.controlLabel, { color: theme.textMuted }]}>SIZE</Text>
+          <View style={styles.controlGroup}>
+            <MacButton
+              label="−"
+              theme={theme}
+              compact
+              onPress={() => setFontSize((s) => Math.max(10, s - 2))}
+            />
+            {POINT_SIZES.map((sz) => (
+              <MacButton
+                key={sz}
+                label={String(sz)}
+                active={fontSize === sz}
+                theme={theme}
+                compact
+                onPress={() => setFontSize(sz)}
+              />
+            ))}
+            <MacButton
+              label="+"
+              theme={theme}
+              compact
+              onPress={() => setFontSize((s) => Math.min(64, s + 2))}
+            />
+          </View>
+        </View>
+
+        {/* CPAL Palette Selector */}
+        {font.stats.cpalPalettes >= 2 && (
+          <View style={styles.controlRow}>
+            <Text style={[styles.controlLabel, { color: theme.textMuted }]}>PALETTE</Text>
+            <View style={styles.controlGroup}>
+              {Array.from({ length: font.stats.cpalPalettes }, (_, i) => {
+                const label =
+                  i === 0 ? 'Light (0)' : i === 1 ? 'Dark (1)' : `Palette ${i}`;
+                return (
+                  <MacButton
+                    key={i}
+                    label={label}
+                    active={paletteIndex === i}
+                    theme={theme}
+                    compact
+                    onPress={() => setPaletteIndex(i)}
+                  />
+                );
+              })}
+            </View>
+          </View>
+        )}
+
+        {/* Dynamic Variable Font Axes (fvar) */}
+        {font.stats.fvarAxes.map((ax) => {
+          const current = variations[ax.tag] ?? ax.default;
+          const labelMap = font.axisLabels[ax.tag];
+          const isDiscreteNamed = Boolean(labelMap && Object.keys(labelMap).length > 0);
+          const steps = isDiscreteNamed
+            ? Object.keys(labelMap).map((k) => Number(k))
+            : Array.from(
+                new Set(
+                  Array.from({ length: 5 }, (_, i) =>
+                    Math.round(ax.min + ((ax.max - ax.min) * i) / 4)
+                  )
+                )
+              );
+
+          return (
+            <View key={ax.tag} style={styles.controlRow}>
+              <Text style={[styles.controlLabel, { color: theme.textMuted }]}>
+                {ax.tag} ({Math.round(current)})
+              </Text>
+              <View style={styles.controlGroup}>
+                {steps.map((val) => {
+                  const lbl = labelMap?.[String(val)] ?? String(val);
+                  return (
+                    <MacButton
+                      key={val}
+                      label={lbl}
+                      active={Math.round(current) === val}
+                      theme={theme}
+                      compact
+                      onPress={() => setAxisValue(ax.tag, val)}
+                    />
+                  );
+                })}
+              </View>
+            </View>
+          );
+        })}
+
+        {/* Classic Macintosh "Get Info" Box */}
+        <View
+          style={[
+            styles.infoBox,
+            {
+              borderColor: theme.subtleBorder,
+              backgroundColor: theme.surfaceBg,
+            },
+          ]}
+        >
+          <Text style={[styles.tagline, { color: theme.text }]}>{font.tagline}</Text>
+          <View style={styles.metaRow}>
+            <Text style={[styles.metaText, { color: theme.textMuted }]}>
+              By {font.authorName} (@{font.authorHandle}) · {font.category}
+            </Text>
+            <View style={styles.linkRow}>
+              <Pressable onPress={() => Linking.openURL(font.xUrl)}>
+                <Text style={[styles.linkText, { color: theme.text }]}>X Post ↗</Text>
+              </Pressable>
+              <Pressable onPress={() => Linking.openURL(font.demoUrl)}>
+                <Text style={[styles.linkText, { color: theme.text }]}>Demo Site ↗</Text>
+              </Pressable>
+            </View>
+          </View>
+
+          <View
+            style={[
+              styles.telemetryRow,
+              { borderTopColor: theme.subtleBorder },
+            ]}
+          >
+            <Text style={[styles.telemetryText, { color: theme.textMuted }]}>
+              {font.stats.glyphCount.toLocaleString()} glyphs · {font.stats.gsubLookups.toLocaleString()} GSUB
+              {font.stats.gposLookups > 0 ? ` · ${font.stats.gposLookups} GPOS` : ''}
+              {font.stats.colrVersion !== null ? ` · COLR v${font.stats.colrVersion}` : ''}
+              {font.stats.cpalPalettes > 0 ? ` / ${font.stats.cpalPalettes} CPAL` : ''}
+              {' · '}
+              {formatBytes(font.stats.sizeBytes)}
+              {' · '}
+              {shapeStats
+                ? `Shaped ${shapeStats.glyphCount}g in ${shapeStats.shapingMs.toFixed(1)} ms`
+                : `HarfBuzz ${font.stats.shapeMs.toFixed(2)} ms`}
+            </Text>
+          </View>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  toolbar: {
+    borderBottomWidth: 1,
+    paddingVertical: 6,
+  },
+  toolbarScroll: {
+    paddingHorizontal: 10,
+    gap: 6,
+    alignItems: 'center',
+  },
+  canvasFrame: {
+    flex: 1.35,
+    minHeight: 200,
+    borderBottomWidth: 1.5,
+  },
+  canvasFill: {
+    flex: 1,
+  },
+  inputCanvas: {
+    flex: 1,
+    padding: 14,
+  },
+  verticalCanvasContent: {
+    padding: 14,
+    minHeight: 300,
+  },
+  verticalView: {
+    minHeight: 320,
+    width: '100%',
+  },
+  rawEditor: {
+    flex: 1,
+    padding: 14,
+    textAlignVertical: 'top',
+  },
+  centerOverlay: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    padding: 20,
+  },
+  loadingText: {
+    fontSize: 12,
+    fontFamily: MONO_UI,
+  },
+  errorText: {
+    fontSize: 12,
+    fontFamily: MONO_UI,
+    textAlign: 'center',
+  },
+  inspectorScroll: {
+    flex: 0.9,
+    maxHeight: Platform.OS === 'web' ? 270 : 250,
+  },
+  inspectorContent: {
+    padding: 10,
+    gap: 8,
+  },
+  controlRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  controlLabel: {
+    fontSize: 10,
+    fontWeight: '800',
+    fontFamily: MONO_UI,
+    minWidth: 66,
+  },
+  controlGroup: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 4,
+    flex: 1,
+  },
+  infoBox: {
+    borderWidth: 1,
+    borderRadius: 3,
+    padding: 9,
+    marginTop: 2,
+    gap: 6,
+  },
+  tagline: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: SYSTEM_UI,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  metaText: {
+    fontSize: 11,
+    fontFamily: MONO_UI,
+  },
+  linkRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  linkText: {
+    fontSize: 11,
+    fontWeight: '700',
+    fontFamily: MONO_UI,
+    textDecorationLine: 'underline',
+  },  telemetryRow: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: 6,
+  },
+  telemetryText: {
+    fontSize: 10.5,
+    fontFamily: MONO_UI,
+  },
+});

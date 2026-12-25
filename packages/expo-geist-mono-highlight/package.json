@@ -1,0 +1,54 @@
+{
+  "name": "expo-geist-mono-highlight",
+  "version": "2.0.0",
+  "description": "Web-API OpenType color & variable font Expo module (BYO fonts, embedded HarfBuzz 15.2.0, COLR/CPAL, font-variation-settings, font-palette, font-feature-settings on iOS, Android & Web)",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "build",
+    "src",
+    "ios",
+    "android",
+    "expo-module.config.json",
+    "OFL.txt",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf build"
+  },
+  "keywords": [
+    "expo",
+    "react-native",
+    "opentype",
+    "harfbuzz",
+    "colr",
+    "cpal",
+    "font-palette",
+    "font-variation-settings",
+    "geist-mono",
+    "syntax-highlighting"
+  ],
+  "author": "Evan Bacon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EvanBacon/geist-mono-highlight-expo.git"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
