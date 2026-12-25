@@ -9,6 +9,8 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "export:web": "expo export --platform web",
+    "build": "tsc -p packages/expo-geist-mono-highlight/tsconfig.json && expo export --platform web",
+    "postinstall": "tsc -p packages/expo-geist-mono-highlight/tsconfig.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
