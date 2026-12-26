@@ -2,14 +2,13 @@
   "name": "expo-geist-mono-highlight",
   "version": "2.0.0",
   "description": "Web-API OpenType color & variable font Expo module (BYO fonts, embedded HarfBuzz 15.2.0, COLR/CPAL, font-variation-settings, font-palette, font-feature-settings on iOS, Android & Web)",
-  "main": "build/index.js",
-  "types": "build/index.d.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
     ".": {
-      "types": "./build/index.d.ts",
-      "default": "./build/index.js"
-    },
-    "./package.json": "./package.json"
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
   },
   "files": [
     "build",

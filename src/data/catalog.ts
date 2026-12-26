@@ -394,14 +394,14 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "AI Clichés",
-        "text": "Let's delve into this rich tapestry of seamless synergy. In today's fast-paced digital landscape, it is crucial to foster holistic innovation."
-      },
-      {
-        "label": "Clean vs Slop",
-        "text": "Good writing is direct. Bad writing leverages paradigm shifts to unlock transformative value."
-      }
+          {
+                "label": "AI Clichés",
+                "text": "Let's delve into this rich tapestry of\nseamless synergy. In today's\nfast-paced digital landscape, it is\ncrucial to foster holistic innovation."
+          },
+          {
+                "label": "Clean vs Slop",
+                "text": "Good writing is direct. Bad writing\nleverages paradigm shifts to unlock\ntransformative value."
+          }
     ],
     "stats": {
       "sizeBytes": 726188,
@@ -731,10 +731,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Classify",
-        "text": "The quick brown fox jumps over the lazy dog. Orange and blue neural weights in OpenType."
-      }
+          {
+                "label": "Classify",
+                "text": "The quick brown fox jumps over the\nlazy dog. Orange and blue neural\nweights in OpenType."
+          }
     ],
     "stats": {
       "sizeBytes": 315080,
@@ -1265,10 +1265,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Prompt",
-        "text": "Tokenization splits words like anthropomorphic and OpenType into subword chunks."
-      }
+          {
+                "label": "Prompt",
+                "text": "Tokenization splits words like\nanthropomorphic and OpenType into\nsubword chunks."
+          }
     ],
     "stats": {
       "sizeBytes": 1038460,
@@ -1302,10 +1302,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Buzzwords",
-        "text": "Let's delve into this tapestry! It's a testament to robust, pivotal, multifaceted innovation."
-      }
+          {
+                "label": "Buzzwords",
+                "text": "Let's delve into this tapestry! It's a\ntestament to robust, pivotal,\nmultifaceted innovation."
+          }
     ],
     "stats": {
       "sizeBytes": 176196,
@@ -1339,10 +1339,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Proofread",
-        "text": "Teh quick brown fox jumped over the the lazy dog  with  double spaces and recieve."
-      }
+          {
+                "label": "Proofread",
+                "text": "Teh quick brown fox jumped over the\nthe lazy dog  with  double spaces and\nrecieve."
+          }
     ],
     "stats": {
       "sizeBytes": 2470576,
@@ -1376,10 +1376,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Autocorrect",
-        "text": "teh quick brown fox cant beleive how recieve and seperate auto-fix."
-      }
+          {
+                "label": "Autocorrect",
+                "text": "teh quick brown fox cant beleive how\nrecieve and seperate auto-fix."
+          }
     ],
     "stats": {
       "sizeBytes": 2222184,
@@ -1413,10 +1413,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Spam Email",
-        "text": "URGENT! Congratulations, you won a FREE prize! Click here now to claim your wire transfer."
-      }
+          {
+                "label": "Spam Email",
+                "text": "URGENT! Congratulations, you won a\nFREE prize! Click here now to claim\nyour wire transfer."
+          }
     ],
     "stats": {
       "sizeBytes": 144360,
@@ -1450,10 +1450,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Clean Mode",
-        "text": "What the hell, this damn font censors crap automatically!"
-      }
+          {
+                "label": "Clean Mode",
+                "text": "What the hell, this damn font censors\ncrap automatically!"
+          }
     ],
     "stats": {
       "sizeBytes": 151436,
@@ -1487,10 +1487,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Filter Test",
-        "text": "Keep every message friendly, even when someone types damn or hell."
-      }
+          {
+                "label": "Filter Test",
+                "text": "Keep every message friendly, even when\nsomeone types damn or hell."
+          }
     ],
     "stats": {
       "sizeBytes": 214648,
@@ -1531,10 +1531,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Meow",
-        "text": "Hello world! This serious enterprise document is actually a cat."
-      }
+          {
+                "label": "Meow",
+                "text": "Hello world! This serious enterprise\ndocument is actually a cat."
+          }
     ],
     "stats": {
       "sizeBytes": 123116,
@@ -1575,10 +1575,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Silent Words",
-        "text": "The honest knight knew subtle psychology on the autumn island while whistling."
-      }
+          {
+                "label": "Silent Words",
+                "text": "The honest knight knew subtle\npsychology on the autumn island while\nwhistling."
+          }
     ],
     "stats": {
       "sizeBytes": 62400,
@@ -1612,10 +1612,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Vibes",
-        "text": "No cap, this font is literally iconic and living rent free in my head."
-      }
+          {
+                "label": "Vibes",
+                "text": "No cap, this font is literally iconic\nand living rent free in my head."
+          }
     ],
     "stats": {
       "sizeBytes": 113280,
@@ -1649,10 +1649,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Holiday",
-        "text": "Merry Christmas! Ho ho ho from Santa, reindeer, snow, and gifts."
-      }
+          {
+                "label": "Holiday",
+                "text": "Merry Christmas! Ho ho ho from Santa,\nreindeer, snow, and gifts."
+          }
     ],
     "stats": {
       "sizeBytes": 102028,
@@ -1686,10 +1686,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Brand Copy",
-        "text": "I am picking a color for the Paperfox logo with warm, friendly copy."
-      }
+          {
+                "label": "Brand Copy",
+                "text": "I am picking a color for the Paperfox\nlogo with warm, friendly copy."
+          }
     ],
     "stats": {
       "sizeBytes": 39576,
@@ -1723,10 +1723,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Etymology",
-        "text": "Philosophy, democracy, restaurant, water, sky, and algorithm all came from different tongues."
-      }
+          {
+                "label": "Etymology",
+                "text": "Philosophy, democracy, restaurant,\nwater, sky, and algorithm all came\nfrom different tongues."
+          }
     ],
     "stats": {
       "sizeBytes": 2388072,
@@ -1797,10 +1797,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-      {
-        "label": "Inbox",
-        "text": "URGENT: Please review the Q4 deck ASAP before Friday 5pm. FYI attached invoice."
-      }
+          {
+                "label": "Inbox",
+                "text": "URGENT: Please review the Q4 deck ASAP\nbefore Friday 5pm. FYI attached\ninvoice."
+          }
     ],
     "stats": {
       "sizeBytes": 183248,
