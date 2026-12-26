@@ -38,6 +38,7 @@ interface NativeViewProps extends ViewProps {
   selectable: boolean;
   scrollEnabled: boolean;
   showLineNumbers: boolean;
+  wordWrap: boolean;
   foregroundColorHex: string;
   writingMode: WritingMode;
   textOrientation: TextOrientation;
@@ -77,6 +78,7 @@ export function OpenTypeTextView({
   selectable = true,
   scrollEnabled = true,
   showLineNumbers = false,
+  wordWrap = false,
   onChangeText,
   onShapeStats,
   style,
@@ -144,6 +146,7 @@ export function OpenTypeTextView({
       selectable={selectable}
       scrollEnabled={scrollEnabled}
       showLineNumbers={showLineNumbers}
+      wordWrap={wordWrap}
       foregroundColorHex={foregroundColorHex}
       writingMode={writingMode}
       textOrientation={textOrientation}

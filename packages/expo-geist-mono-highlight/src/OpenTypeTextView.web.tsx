@@ -65,6 +65,7 @@ export function OpenTypeTextView({
   editable = false,
   selectable = true,
   scrollEnabled = true,
+  wordWrap,
   onChangeText,
   style,
 }: OpenTypeTextBaseProps & { value?: string; children?: string }) {
@@ -89,7 +90,7 @@ export function OpenTypeTextView({
     margin: 0,
     padding: '12px 20px 20px 14px',
     overflow: scrollEnabled ? 'auto' : 'hidden',
-    whiteSpace: isVertical ? 'pre' : 'pre-wrap',
+    whiteSpace: isVertical || wordWrap === false ? 'pre' : 'pre-wrap',
     overflowWrap: isVertical ? undefined : 'break-word',
     wordBreak: isVertical ? undefined : 'break-word',
     background: 'transparent',

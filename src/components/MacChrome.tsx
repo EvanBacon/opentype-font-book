@@ -31,15 +31,15 @@ export interface MacTheme {
 
 export const LIGHT_MAC_THEME: MacTheme = {
   dark: false,
-  desktopBg: '#D4D4D4',
+  desktopBg: '#D6D6D2',
   windowBg: '#F6F6F4',
   canvasBg: '#FFFFFF',
-  surfaceBg: '#EAEAE6',
+  surfaceBg: '#EAEAE5',
   border: '#111111',
-  subtleBorder: '#B8B8B2',
+  subtleBorder: '#BDBDB6',
   shadow: '#111111',
   text: '#111111',
-  textMuted: '#555550',
+  textMuted: '#575752',
   invertedBg: '#111111',
   invertedText: '#FFFFFF',
   stripeColor: '#111111',
@@ -51,22 +51,22 @@ export const LIGHT_MAC_THEME: MacTheme = {
 
 export const DARK_MAC_THEME: MacTheme = {
   dark: true,
-  desktopBg: '#16161A',
-  windowBg: '#222228',
-  canvasBg: '#111115',
-  surfaceBg: '#2B2B33',
-  border: '#8E8E98',
-  subtleBorder: '#3C3C46',
+  desktopBg: '#141418',
+  windowBg: '#202026',
+  canvasBg: '#101014',
+  surfaceBg: '#2A2A32',
+  border: '#8A8A96',
+  subtleBorder: '#3B3B45',
   shadow: '#000000',
   text: '#F2F2F5',
   textMuted: '#A0A0AC',
   invertedBg: '#F2F2F5',
-  invertedText: '#111115',
-  stripeColor: '#666672',
-  badgeBg: '#32323C',
+  invertedText: '#101014',
+  stripeColor: '#62626E',
+  badgeBg: '#30303A',
   badgeText: '#E2E2EC',
   accentBg: '#F2F2F5',
-  accentText: '#111115',
+  accentText: '#101014',
 };
 
 export const MONO_UI = Platform.select({
@@ -87,6 +87,8 @@ interface MacMenuBarProps {
   isWide: boolean;
   onToggleTheme: () => void;
   onRandomFont: () => void;
+  onBack?: () => void;
+  backLabel?: string;
 }
 
 export function MacMenuBar({
@@ -95,6 +97,8 @@ export function MacMenuBar({
   isWide,
   onToggleTheme,
   onRandomFont,
+  onBack,
+  backLabel = 'Fonts',
 }: MacMenuBarProps) {
   return (
     <View
@@ -107,8 +111,38 @@ export function MacMenuBar({
       ]}
     >
       <View style={styles.menuLeft}>
-        <Text style={[styles.appleGlyph, { color: theme.text }]}></Text>
-        <Text style={[styles.menuTitle, { color: theme.text }]}>Font Showcase &apos;84</Text>
+        {onBack ? (
+          <Pressable
+            onPress={onBack}
+            hitSlop={8}
+            style={({ pressed }) => [
+              styles.backPill,
+              {
+                borderColor: theme.border,
+                backgroundColor: pressed ? theme.invertedBg : theme.surfaceBg,
+              },
+            ]}
+          >
+            {({ pressed }) => (
+              <Text
+                style={[
+                  styles.backPillText,
+                  { color: pressed ? theme.invertedText : theme.text },
+                ]}
+              >
+                ‹ {backLabel}
+              </Text>
+            )}
+          </Pressable>
+        ) : (
+          <View style={styles.brandRow}>
+            <Text style={[styles.appleGlyph, { color: theme.text }]}></Text>
+            <Text style={[styles.menuTitle, { color: theme.text }]}>
+              Font Book &apos;84
+            </Text>
+          </View>
+        )}
+
         {isWide && (
           <>
             <Text style={[styles.menuItem, { color: theme.textMuted }]}>File</Text>
@@ -123,17 +157,30 @@ export function MacMenuBar({
       <View style={styles.menuRight}>
         <Pressable
           onPress={onRandomFont}
-          style={[
+          hitSlop={6}
+          style={({ pressed }) => [
             styles.menuPill,
-            { borderColor: theme.border, backgroundColor: theme.surfaceBg },
+            {
+              borderColor: theme.border,
+              backgroundColor: pressed ? theme.invertedBg : theme.surfaceBg,
+            },
           ]}
         >
-          <Text style={[styles.menuPillText, { color: theme.text }]}>
-            {isWide ? `🎲 Surprise (${fontCount})` : `🎲 ${fontCount}`}
-          </Text>
+          {({ pressed }) => (
+            <Text
+              style={[
+                styles.menuPillText,
+                { color: pressed ? theme.invertedText : theme.text },
+              ]}
+            >
+              {isWide ? `🎲 Surprise (${fontCount})` : `🎲 ${fontCount}`}
+            </Text>
+          )}
         </Pressable>
+
         <Pressable
           onPress={onToggleTheme}
+          hitSlop={6}
           style={[
             styles.menuPill,
             {
@@ -161,6 +208,8 @@ interface MacWindowProps {
   subtitle?: string;
   theme: MacTheme;
   onClose?: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
   style?: StyleProp<ViewStyle>;
   children: React.ReactNode;
 }
@@ -170,9 +219,13 @@ export function MacWindow({
   subtitle,
   theme,
   onClose,
+  onPrev,
+  onNext,
   style,
   children,
 }: MacWindowProps) {
+  const showNav = Boolean(onPrev || onNext);
+
   return (
     <View
       style={[
@@ -209,10 +262,8 @@ export function MacWindow({
         <Pressable
           onPress={onClose}
           disabled={!onClose}
-          style={[
-            styles.titleBoxWrap,
-            { backgroundColor: theme.windowBg },
-          ]}
+          hitSlop={8}
+          style={[styles.titleBoxWrap, { backgroundColor: theme.windowBg }]}
         >
           <View
             style={[
@@ -224,10 +275,7 @@ export function MacWindow({
 
         {/* Centered Title Label */}
         <View style={[styles.titleLabelWrap, { backgroundColor: theme.windowBg }]}>
-          <Text
-            numberOfLines={1}
-            style={[styles.titleText, { color: theme.text }]}
-          >
+          <Text numberOfLines={1} style={[styles.titleText, { color: theme.text }]}>
             {title}
           </Text>
           {subtitle ? (
@@ -240,22 +288,74 @@ export function MacWindow({
           ) : null}
         </View>
 
-        {/* Right Zoom Box */}
-        <View style={[styles.titleBoxWrap, { backgroundColor: theme.windowBg }]}>
-          <View
-            style={[
-              styles.titleBox,
-              { borderColor: theme.border, backgroundColor: theme.canvasBg },
-            ]}
-          >
+        {/* Right: Prev/Next Stepper or Classic Zoom Box */}
+        {showNav ? (
+          <View style={[styles.titleNavWrap, { backgroundColor: theme.windowBg }]}>
+            <Pressable
+              onPress={onPrev}
+              hitSlop={6}
+              style={({ pressed }) => [
+                styles.titleNavBtn,
+                {
+                  borderColor: theme.border,
+                  backgroundColor: pressed ? theme.invertedBg : theme.canvasBg,
+                },
+              ]}
+            >
+              {({ pressed }) => (
+                <Text
+                  style={[
+                    styles.titleNavGlyph,
+                    { color: pressed ? theme.invertedText : theme.text },
+                  ]}
+                >
+                  ‹
+                </Text>
+              )}
+            </Pressable>
+            <Pressable
+              onPress={onNext}
+              hitSlop={6}
+              style={({ pressed }) => [
+                styles.titleNavBtn,
+                {
+                  borderColor: theme.border,
+                  backgroundColor: pressed ? theme.invertedBg : theme.canvasBg,
+                },
+              ]}
+            >
+              {({ pressed }) => (
+                <Text
+                  style={[
+                    styles.titleNavGlyph,
+                    { color: pressed ? theme.invertedText : theme.text },
+                  ]}
+                >
+                  ›
+                </Text>
+              )}
+            </Pressable>
+          </View>
+        ) : (
+          <View style={[styles.titleBoxWrap, { backgroundColor: theme.windowBg }]}>
             <View
               style={[
-                styles.zoomInner,
-                { borderRightColor: theme.border, borderBottomColor: theme.border },
+                styles.titleBox,
+                { borderColor: theme.border, backgroundColor: theme.canvasBg },
               ]}
-            />
+            >
+              <View
+                style={[
+                  styles.zoomInner,
+                  {
+                    borderRightColor: theme.border,
+                    borderBottomColor: theme.border,
+                  },
+                ]}
+              />
+            </View>
           </View>
-        </View>
+        )}
       </View>
 
       <View style={styles.windowBody}>{children}</View>
@@ -281,6 +381,7 @@ export function MacButton({
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={4}
       style={({ pressed }) => [
         styles.button,
         compact && styles.buttonCompact,
@@ -290,23 +391,25 @@ export function MacButton({
         },
       ]}
     >
-      <Text
-        style={[
-          styles.buttonText,
-          compact && styles.buttonTextCompact,
-          { color: active ? theme.invertedText : theme.text },
-        ]}
-      >
-        {label}
-      </Text>
+      {({ pressed }) => (
+        <Text
+          style={[
+            styles.buttonText,
+            compact && styles.buttonTextCompact,
+            { color: active || pressed ? theme.invertedText : theme.text },
+          ]}
+        >
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   menuBar: {
-    height: 36,
-    paddingHorizontal: 12,
+    height: 42,
+    paddingHorizontal: 10,
     borderBottomWidth: 1.5,
     flexDirection: 'row',
     alignItems: 'center',
@@ -315,14 +418,19 @@ const styles = StyleSheet.create({
   menuLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 12,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
   },
   appleGlyph: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700',
   },
   menuTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '800',
     fontFamily: SYSTEM_UI,
     letterSpacing: -0.2,
@@ -337,99 +445,145 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
+  backPill: {
+    borderWidth: 1.5,
+    borderRadius: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  backPillText: {
+    fontSize: 13,
+    fontWeight: '800',
+    fontFamily: SYSTEM_UI,
+  },
   menuPill: {
     borderWidth: 1.25,
-    borderRadius: 3,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    borderRadius: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
   },
   menuPillText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
-    fontFamily: MONO_UI,
+    fontFamily: SYSTEM_UI,
   },
   windowOuter: {
-    borderWidth: 1.75,
-    borderRadius: 3,
+    borderWidth: 2,
+    borderRadius: 4,
     overflow: 'hidden',
-    shadowOffset: { width: 3, height: 3 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4,
+    ...Platform.select({
+      ios: {
+        shadowOffset: { width: 3, height: 3 },
+        shadowOpacity: 0.2,
+        shadowRadius: 0,
+      },
+      android: {
+        elevation: 3,
+      },
+      default: {
+        boxShadow: '3px 3px 0px rgba(0,0,0,0.22)',
+      },
+    }),
   },
   titleBar: {
-    height: 28,
+    height: 34,
     borderBottomWidth: 1.5,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     position: 'relative',
   },
   stripesContainer: {
     position: 'absolute',
-    left: 6,
-    right: 6,
-    top: 6,
-    bottom: 6,
-    justifyContent: 'space-between',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    justifyContent: 'center',
+    gap: 2.5,
+    paddingHorizontal: 6,
+    opacity: 0.22,
   },
   stripeLine: {
     height: 1,
-    opacity: 0.45,
+    width: '100%',
   },
   titleBoxWrap: {
     paddingHorizontal: 4,
-    paddingVertical: 2,
     zIndex: 2,
   },
   titleBox: {
-    width: 13,
-    height: 13,
-    borderWidth: 1.25,
+    width: 14,
+    height: 14,
+    borderWidth: 1.5,
   },
   zoomInner: {
-    width: 6,
-    height: 6,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
+    width: 7,
+    height: 7,
+    borderRightWidth: 1.25,
+    borderBottomWidth: 1.25,
   },
   titleLabelWrap: {
-    paddingHorizontal: 10,
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 6,
-    maxWidth: '78%',
+    paddingHorizontal: 10,
+    maxWidth: '66%',
     zIndex: 2,
   },
   titleText: {
-    fontSize: 12,
+    fontSize: 13.5,
     fontWeight: '800',
     fontFamily: SYSTEM_UI,
+    flexShrink: 1,
   },
   subtitleText: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontFamily: MONO_UI,
+  },
+  titleNavWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingLeft: 4,
+    zIndex: 2,
+  },
+  titleNavBtn: {
+    width: 26,
+    height: 24,
+    borderWidth: 1.5,
+    borderRadius: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titleNavGlyph: {
+    fontSize: 16,
+    fontWeight: '800',
+    lineHeight: 18,
+    marginTop: -1,
   },
   windowBody: {
     flex: 1,
   },
   button: {
-    borderWidth: 1.25,
-    borderRadius: 3,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
+    borderWidth: 1.5,
+    borderRadius: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonCompact: {
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
   },
   buttonText: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '700',
-    fontFamily: MONO_UI,
+    fontFamily: SYSTEM_UI,
   },
   buttonTextCompact: {
-    fontSize: 10.5,
+    fontSize: 11.5,
   },
 });

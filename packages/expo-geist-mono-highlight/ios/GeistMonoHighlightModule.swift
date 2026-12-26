@@ -186,6 +186,10 @@ public class GeistMonoHighlightModule: Module {
       Prop("textOrientation") { (view: GeistMonoHighlightView, orientation: String) in
         view.setTextOrientation(orientation)
       }
+
+      Prop("wordWrap") { (view: GeistMonoHighlightView, wrap: Bool) in
+        view.setWordWrap(wrap)
+      }
     }
   }
 }
