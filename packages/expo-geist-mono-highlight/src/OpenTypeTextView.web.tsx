@@ -72,6 +72,7 @@ export function OpenTypeTextView({
   const cssPalette = useCssFontPalette(fontFamily, fontPalette);
   const isDark = parseFontPalette(fontPalette).isDark;
 
+  const isVertical = writingMode === 'vertical-lr' || writingMode === 'vertical-rl';
   const textCss: React.CSSProperties = {
     // Quoted, since family names may contain characters that are not valid CSS identifiers.
     fontFamily: `${JSON.stringify(fontFamily)}, monospace`,
@@ -88,7 +89,9 @@ export function OpenTypeTextView({
     margin: 0,
     padding: '12px 20px 20px 14px',
     overflow: scrollEnabled ? 'auto' : 'hidden',
-    whiteSpace: 'pre',
+    whiteSpace: isVertical ? 'pre' : 'pre-wrap',
+    overflowWrap: isVertical ? undefined : 'break-word',
+    wordBreak: isVertical ? undefined : 'break-word',
     background: 'transparent',
     border: 'none',
     outline: 'none',
@@ -110,7 +113,7 @@ export function OpenTypeTextView({
           value={text}
           onChange={(e) => onChangeText?.(e.target.value)}
           rows={text.split('\n').length}
-          wrap="off"
+          wrap={isVertical ? "off" : "soft"}
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
