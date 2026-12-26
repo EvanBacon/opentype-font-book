@@ -352,6 +352,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.75,
     borderRadius: 3,
     overflow: 'hidden',
+    minWidth: 0,
+    maxWidth: '100%',
     shadowOffset: { width: 3, height: 3 },
     shadowOpacity: 1,
     shadowRadius: 0,
@@ -413,6 +415,9 @@ const styles = StyleSheet.create({
   },
   windowBody: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
   },
   button: {
     borderWidth: 1.25,

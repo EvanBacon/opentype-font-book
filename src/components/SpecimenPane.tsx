@@ -392,6 +392,9 @@ export function SpecimenPane({ font, theme, isWide }: SpecimenPaneProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
   },
   toolbar: {
     borderBottomWidth: 1,
@@ -405,13 +408,21 @@ const styles = StyleSheet.create({
   canvasFrame: {
     flex: 1.35,
     minHeight: 200,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
     borderBottomWidth: 1.5,
   },
   canvasFill: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
   },
   inputCanvas: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
     padding: 14,
   },
   verticalCanvasContent: {

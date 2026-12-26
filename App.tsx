@@ -187,6 +187,9 @@ export default function App() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
     paddingTop: Platform.OS === 'android' ? 28 : 0,
   },
   mobileBar: {
@@ -225,6 +228,9 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     gap: 10,
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
   },
   workspaceWide: {
     flexDirection: 'row',
@@ -236,6 +242,8 @@ const styles = StyleSheet.create({
   },
   specimenWindow: {
     flex: 1,
+    minWidth: 0,
+    maxWidth: '100%',
   },
   modalBackdrop: {
     flex: 1,
