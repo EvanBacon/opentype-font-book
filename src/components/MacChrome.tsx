@@ -471,6 +471,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 4,
     overflow: 'hidden',
+    minWidth: 0,
+    maxWidth: '100%',
     ...Platform.select({
       ios: {
         shadowOffset: { width: 3, height: 3 },
@@ -565,6 +567,9 @@ const styles = StyleSheet.create({
   },
   windowBody: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
   },
   button: {
     borderWidth: 1.5,

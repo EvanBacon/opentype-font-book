@@ -72,8 +72,8 @@ export function OpenTypeTextView({
   const text = value ?? children ?? '';
   const cssPalette = useCssFontPalette(fontFamily, fontPalette);
   const isDark = parseFontPalette(fontPalette).isDark;
-
   const isVertical = writingMode === 'vertical-lr' || writingMode === 'vertical-rl';
+
   const textCss: React.CSSProperties = {
     // Quoted, since family names may contain characters that are not valid CSS identifiers.
     fontFamily: `${JSON.stringify(fontFamily)}, monospace`,
@@ -90,6 +90,8 @@ export function OpenTypeTextView({
     margin: 0,
     padding: '12px 20px 20px 14px',
     overflow: scrollEnabled ? 'auto' : 'hidden',
+    // Vertical document fonts keep `pre` so OpenType owns line breaks.
+    // Ligature-expanding fonts can opt out of wrapping with wordWrap={false}.
     whiteSpace: isVertical || wordWrap === false ? 'pre' : 'pre-wrap',
     overflowWrap: isVertical ? undefined : 'break-word',
     wordBreak: isVertical ? undefined : 'break-word',
@@ -99,6 +101,8 @@ export function OpenTypeTextView({
     resize: 'none',
     boxSizing: 'border-box',
     width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
     // Fill the container when it has a size, otherwise fit the text.
     flex: scrollEnabled ? '1 1 auto' : '1 0 auto',
     minHeight: 0,
@@ -108,13 +112,18 @@ export function OpenTypeTextView({
   // `style` belongs to a View, like on native, so React Native-only styles (`paddingHorizontal`,
   // arrays, ...) work and sizing/background are not clobbered by the text styles above.
   return (
-    <View style={[{ overflow: 'hidden' }, style]}>
+    <View
+      style={[
+        { overflow: 'hidden', width: '100%', maxWidth: '100%', minWidth: 0 },
+        style,
+      ]}
+    >
       {editable ? (
         <textarea
           value={text}
           onChange={(e) => onChangeText?.(e.target.value)}
           rows={text.split('\n').length}
-          wrap={isVertical ? "off" : "soft"}
+          wrap={isVertical || wordWrap === false ? 'off' : 'soft'}
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"

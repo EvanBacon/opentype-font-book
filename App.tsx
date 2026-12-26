@@ -171,11 +171,17 @@ export default function App() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    minWidth: 0,
+    width: '100%',
+    maxWidth: '100%',
   },
   workspace: {
     flex: 1,
     padding: 8,
     gap: 8,
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
   },
   workspaceWide: {
     flexDirection: 'row',
@@ -188,5 +194,7 @@ const styles = StyleSheet.create({
   },
   specimenWindow: {
     flex: 1,
+    minWidth: 0,
+    maxWidth: '100%',
   },
 });
