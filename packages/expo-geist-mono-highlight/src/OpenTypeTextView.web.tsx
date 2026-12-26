@@ -65,6 +65,7 @@ export function OpenTypeTextView({
   editable = false,
   selectable = true,
   scrollEnabled = true,
+  wordWrap,
   onChangeText,
   style,
 }: OpenTypeTextBaseProps & { value?: string; children?: string }) {
@@ -89,9 +90,9 @@ export function OpenTypeTextView({
     margin: 0,
     padding: '12px 20px 20px 14px',
     overflow: scrollEnabled ? 'auto' : 'hidden',
-    // Vertical document fonts (Geist Markdown) keep `pre` so OpenType owns line breaks.
-    // Horizontal prose wraps inside the specimen while preserving explicit newlines.
-    whiteSpace: isVertical ? 'pre' : 'pre-wrap',
+    // Vertical document fonts keep `pre` so OpenType owns line breaks.
+    // Ligature-expanding fonts can opt out of wrapping with wordWrap={false}.
+    whiteSpace: isVertical || wordWrap === false ? 'pre' : 'pre-wrap',
     overflowWrap: isVertical ? undefined : 'break-word',
     wordBreak: isVertical ? undefined : 'break-word',
     background: 'transparent',
@@ -122,7 +123,7 @@ export function OpenTypeTextView({
           value={text}
           onChange={(e) => onChangeText?.(e.target.value)}
           rows={text.split('\n').length}
-          wrap={isVertical ? 'off' : 'soft'}
+          wrap={isVertical || wordWrap === false ? 'off' : 'soft'}
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"

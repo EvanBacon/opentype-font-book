@@ -13,6 +13,7 @@ private final class GMHLayoutManager: NSLayoutManager {
   var fontFamily: String = ""
   var variations: [[String: Any]] = []
   var lineStartUTF16Offsets: [Int] = [0]
+  var visualLineStartUTF16Offsets: [Int]? = nil
   var fontSize: CGFloat = 13.5
   var showLineNumbers: Bool = false
   var isDarkPalette: Bool = true
@@ -25,18 +26,27 @@ private final class GMHLayoutManager: NSLayoutManager {
     return GMHShaper.shared().copyCTFont(forFamily: fontFamily, size: fontSize, variations: variations)
   }
 
-  private func lineIndex(forUTF16Location loc: Int) -> Int {
+  private func binarySearch(_ offsets: [Int], forUTF16Location loc: Int) -> Int {
+    guard !offsets.isEmpty else { return 0 }
     var lo = 0
-    var hi = lineStartUTF16Offsets.count - 1
+    var hi = offsets.count - 1
     while lo < hi {
       let mid = (lo + hi + 1) / 2
-      if lineStartUTF16Offsets[mid] <= loc {
+      if offsets[mid] <= loc {
         lo = mid
       } else {
         hi = mid - 1
       }
     }
     return lo
+  }
+
+  private func lineIndex(forUTF16Location loc: Int) -> Int {
+    binarySearch(lineStartUTF16Offsets, forUTF16Location: loc)
+  }
+
+  private func shapedLineIndex(forUTF16Location loc: Int) -> Int {
+    binarySearch(visualLineStartUTF16Offsets ?? lineStartUTF16Offsets, forUTF16Location: loc)
   }
 
   override func drawBackground(forGlyphRange glyphsToShow: NSRange, at origin: CGPoint) {
@@ -122,7 +132,7 @@ private final class GMHLayoutManager: NSLayoutManager {
     var drawnLines = Set<Int>()
     enumerateLineFragments(forGlyphRange: glyphsToShow) { rect, _, _, glyphRange, _ in
       let charRange = self.characterRange(forGlyphRange: glyphRange, actualGlyphRange: nil)
-      let lineIdx = self.lineIndex(forUTF16Location: charRange.location)
+      let lineIdx = self.shapedLineIndex(forUTF16Location: charRange.location)
       guard lineIdx < lines.count, !drawnLines.contains(lineIdx) else { return }
       drawnLines.insert(lineIdx)
 
@@ -451,6 +461,8 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
   private var currentSelectable: Bool = true
   private var currentWritingMode: String = "horizontal-tb"
   private var currentTextOrientation: String = "mixed"
+  private var currentWordWrap: Bool = false
+  private var lastLayoutWidth: CGFloat = 0
 
   private var isVerticalWritingMode: Bool {
     currentWritingMode == "vertical-lr" || currentWritingMode == "vertical-rl"
@@ -476,6 +488,7 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     textView.alwaysBounceHorizontal = false
     textView.showsVerticalScrollIndicator = true
     textView.showsHorizontalScrollIndicator = true
+    textView.keyboardDismissMode = .interactive
     textView.autocorrectionType = .no
     textView.autocapitalizationType = .none
     textView.spellCheckingType = .no
@@ -496,6 +509,27 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
   public override func layoutSubviews() {
     super.layoutSubviews()
     textView.frame = bounds
+    if currentWordWrap && !isVerticalWritingMode && bounds.width > 0 && abs(bounds.width - lastLayoutWidth) > 1.0 {
+      lastLayoutWidth = bounds.width
+      syncTextContainerWidth()
+      scheduleShape()
+    }
+  }
+
+  private func syncTextContainerWidth() {
+    let shouldWrap = currentWordWrap && !isVerticalWritingMode
+    textView.textContainer.widthTracksTextView = shouldWrap
+    textView.showsHorizontalScrollIndicator = !shouldWrap
+    if shouldWrap {
+      let avail = max(40, textView.bounds.width - textView.textContainerInset.left - textView.textContainerInset.right)
+      textView.textContainer.size = CGSize(width: avail, height: CGFloat.greatestFiniteMagnitude)
+    } else {
+      textView.textContainer.size = CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+    }
+    let len = textView.textStorage.length
+    if len > 0 {
+      textView.layoutManager.invalidateLayout(forCharacterRange: NSRange(location: 0, length: len), actualCharacterRange: nil)
+    }
   }
 
   // MARK: - Fonts
@@ -537,7 +571,7 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     let para = NSMutableParagraphStyle()
     para.minimumLineHeight = lineHeight
     para.maximumLineHeight = lineHeight
-    para.lineBreakMode = .byClipping
+    para.lineBreakMode = (currentWordWrap && !isVerticalWritingMode) ? .byWordWrapping : .byClipping
     para.alignment = .left
     para.baseWritingDirection = .leftToRight
     para.tabStops = []
@@ -620,6 +654,7 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     textView.verticalCanvas.textOrientation = currentTextOrientation
     textView.isVerticalWritingMode = isVerticalWritingMode
     lineStartsDidChange()
+    syncTextContainerWidth()
     if isVerticalWritingMode {
       _ = textView.syncVerticalCanvasLayout()
     }
@@ -661,11 +696,39 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     let paletteIndex = currentPaletteIndex
     let overrides = currentColorOverrides
     let fg = currentFgRGBA
+    var shapedInput = code
+    var visualLineStarts: [Int]? = nil
+    if currentWordWrap && !isVerticalWritingMode && textView.bounds.width > 0 {
+      syncTextContainerWidth()
+      let lm = textView.layoutManager
+      lm.ensureLayout(for: textView.textContainer)
+      let totalGlyphs = lm.numberOfGlyphs
+      let nsText = code as NSString
+      var starts: [Int] = []
+      var slices: [String] = []
+      if totalGlyphs > 0 {
+        lm.enumerateLineFragments(forGlyphRange: NSRange(location: 0, length: totalGlyphs)) { _, _, _, glyphRange, _ in
+          let charRange = lm.characterRange(forGlyphRange: glyphRange, actualGlyphRange: nil)
+          let safeLoc = min(charRange.location, nsText.length)
+          let safeLen = min(charRange.length, nsText.length - safeLoc)
+          starts.append(safeLoc)
+          var slice = nsText.substring(with: NSRange(location: safeLoc, length: safeLen))
+          if slice.hasSuffix("\n") {
+            slice.removeLast()
+          }
+          slices.append(slice)
+        }
+      }
+      if !starts.isEmpty {
+        visualLineStarts = starts
+        shapedInput = slices.joined(separator: "\n")
+      }
+    }
 
     shapeQueue.async { [weak self] in
       guard generation.isCurrent(gen) else { return }
       let result = GMHShaper.shared().shapeText(
-        code,
+        shapedInput,
         family: family,
         variations: variations,
         features: features,
@@ -679,6 +742,7 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
         let isLoaded = !result.lines.isEmpty
         layoutManager.fontFamily = family
         layoutManager.variations = variations
+        layoutManager.visualLineStartUTF16Offsets = visualLineStarts
         layoutManager.shapedResult = isLoaded ? result : nil
         self.textView.verticalCanvas.fontFamily = family
         self.textView.verticalCanvas.variations = variations
@@ -768,6 +832,7 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     guard clamped != currentFontSize else { return }
     currentFontSize = clamped
     needsAttributes = true
+    if currentWordWrap { needsShape = true }
   }
 
   func setLineHeightMultiplier(_ mult: CGFloat) {
@@ -822,6 +887,13 @@ public final class GeistMonoHighlightView: ExpoView, UITextViewDelegate {
     guard orientation != currentTextOrientation else { return }
     currentTextOrientation = orientation
     needsAttributes = true
+  }
+
+  func setWordWrap(_ wrap: Bool) {
+    guard wrap != currentWordWrap else { return }
+    currentWordWrap = wrap
+    needsAttributes = true
+    needsShape = true
   }
 
   /// JS always sends `#RRGGBBAA`.

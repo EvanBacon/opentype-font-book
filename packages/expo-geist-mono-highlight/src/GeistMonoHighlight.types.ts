@@ -139,6 +139,8 @@ export interface OpenTypeTextBaseProps {
   scrollEnabled?: boolean;
   /** Optional gutter line numbers aligned to native line baselines (default false, native only). */
   showLineNumbers?: boolean;
+  /** Wrap horizontal prose at word boundaries inside the view width (default false on native, true on web). */
+  wordWrap?: boolean;
   /** Called when the user edits text (when `editable={true}`). */
   onChangeText?: (text: string) => void;
   /** Called after each native HarfBuzz shaping pass with timing and glyph telemetry (native only). */

@@ -1,4 +1,3 @@
-// Auto-generated from /workspace/geist-mono-highlight/font-catalog/catalog.json
 export type FontCategory =
   | 'Code & Docs'
   | 'Games & Interactive'
@@ -6,6 +5,24 @@ export type FontCategory =
   | 'Privacy & Redaction'
   | 'Math & Visual'
   | 'Language & Fun';
+
+export type FilterChipId = 'All' | 'Featured' | FontCategory;
+
+export interface FilterChip {
+  id: FilterChipId;
+  label: string;
+}
+
+export const FILTER_CHIPS: FilterChip[] = [
+  { id: 'All', label: 'All' },
+  { id: 'Featured', label: '★ Featured' },
+  { id: 'Code & Docs', label: 'Code & Docs' },
+  { id: 'Games & Interactive', label: 'Games' },
+  { id: 'Writing & AI', label: 'Writing & AI' },
+  { id: 'Privacy & Redaction', label: 'Privacy' },
+  { id: 'Math & Visual', label: 'Math & Visual' },
+  { id: 'Language & Fun', label: 'Language' },
+];
 
 export interface FontAxisMeta {
   tag: string;
@@ -31,6 +48,9 @@ export interface FontEntry {
   category: FontCategory;
   featured: boolean;
   bundled: boolean;
+  inputMode: 'inline' | 'staged';
+  inputPlaceholder?: string;
+  wordWrap?: boolean;
   defaultSize: number;
   fontKerning: 'auto' | 'normal' | 'none';
   writingMode: 'horizontal-tb' | 'vertical-lr' | 'vertical-rl';
@@ -131,7 +151,8 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 5.57
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "geist-markdown",
@@ -181,7 +202,9 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 0.17
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type Markdown (# Heading, **bold**, `code`)..."
   },
   {
     "id": "wordle-sans",
@@ -222,7 +245,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 3,
       "fvarAxes": [],
       "shapeMs": 0.07
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "bible-font",
@@ -236,13 +260,13 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Language & Fun",
     "featured": true,
     "bundled": true,
-    "defaultSize": 22,
+    "defaultSize": 52,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
     "preprocess": null,
     "defaultVariations": {
-      "opsz": 48,
+      "opsz": 72,
       "LANG": 0,
       "wdth": 100
     },
@@ -290,7 +314,9 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 0
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type a verse like John 3:16 or Luke 2:11..."
   },
   {
     "id": "shellvetica",
@@ -304,7 +330,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Games & Interactive",
     "featured": true,
     "bundled": true,
-    "defaultSize": 18,
+    "defaultSize": 22,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -331,7 +357,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.1
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type a command like ls, help, pwd..."
   },
   {
     "id": "chess-mono",
@@ -345,7 +373,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Games & Interactive",
     "featured": true,
     "bundled": true,
-    "defaultSize": 18,
+    "defaultSize": 22,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -372,7 +400,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.78
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type chess moves like 1. e4 e5 2. Nf3..."
   },
   {
     "id": "slop-sans",
@@ -394,14 +424,14 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "AI Clichés",
-                "text": "Let's delve into this rich tapestry of\nseamless synergy. In today's\nfast-paced digital landscape, it is\ncrucial to foster holistic innovation."
-          },
-          {
-                "label": "Clean vs Slop",
-                "text": "Good writing is direct. Bad writing\nleverages paradigm shifts to unlock\ntransformative value."
-          }
+      {
+        "label": "AI Clichés",
+        "text": "Let's delve into this rich tapestry of seamless synergy. In today's fast-paced digital landscape, it is crucial to foster holistic innovation and leverage cutting-edge paradigms."
+      },
+      {
+        "label": "Clean vs Slop",
+        "text": "Good writing is direct and clear. Bad writing leverages paradigm shifts to unlock transformative value across dynamic ecosystems."
+      }
     ],
     "stats": {
       "sizeBytes": 726188,
@@ -413,7 +443,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.15
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "jetbrains-mono-highlight",
@@ -479,7 +511,8 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 6.25
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "mermaid-sans",
@@ -493,7 +526,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Code & Docs",
     "featured": false,
     "bundled": false,
-    "defaultSize": 16,
+    "defaultSize": 18,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -520,7 +553,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 4,
       "fvarAxes": [],
       "shapeMs": 1.92
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type Mermaid syntax (graph LR, A --> B)..."
   },
   {
     "id": "moonotype",
@@ -534,7 +569,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Math & Visual",
     "featured": false,
     "bundled": false,
-    "defaultSize": 18,
+    "defaultSize": 22,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -557,7 +592,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.44
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type dates or lunar phases..."
   },
   {
     "id": "comic-strip-font",
@@ -571,7 +608,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Math & Visual",
     "featured": false,
     "bundled": false,
-    "defaultSize": 18,
+    "defaultSize": 22,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -594,7 +631,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.04
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type [POW!] or (thinking: ...)..."
   },
   {
     "id": "wire-geist",
@@ -608,7 +647,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Code & Docs",
     "featured": false,
     "bundled": false,
-    "defaultSize": 16,
+    "defaultSize": 18,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -631,7 +670,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 1.35
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type wireframe UI components..."
   },
   {
     "id": "abacus",
@@ -645,7 +686,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Math & Visual",
     "featured": false,
     "bundled": false,
-    "defaultSize": 22,
+    "defaultSize": 26,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -672,7 +713,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.97
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type math like 12+34= or 7*8=..."
   },
   {
     "id": "neural-digits",
@@ -686,7 +729,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Math & Visual",
     "featured": false,
     "bundled": false,
-    "defaultSize": 22,
+    "defaultSize": 26,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -709,7 +752,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type digits or expressions..."
   },
   {
     "id": "blorange",
@@ -731,10 +776,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Classify",
-                "text": "The quick brown fox jumps over the\nlazy dog. Orange and blue neural\nweights in OpenType."
-          }
+      {
+        "label": "Classify",
+        "text": "The quick brown fox jumps over the\nlazy dog. Orange and blue neural\nweights in OpenType."
+      }
     ],
     "stats": {
       "sizeBytes": 315080,
@@ -746,7 +791,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 3,
       "fvarAxes": [],
       "shapeMs": 1.48
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "touch-grass-mono",
@@ -799,7 +846,8 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 0.02
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "cloaked-pii",
@@ -836,7 +884,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 5.89
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "pii-mono",
@@ -873,7 +923,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.61
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "mask-mono",
@@ -910,7 +961,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.91
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "cloud-run-cost-mono",
@@ -947,7 +999,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.3
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "hyperfont",
@@ -961,7 +1014,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Code & Docs",
     "featured": false,
     "bundled": false,
-    "defaultSize": 16,
+    "defaultSize": 18,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -984,7 +1037,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.17
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type HTML or UI markup..."
   },
   {
     "id": "marker",
@@ -998,7 +1053,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Code & Docs",
     "featured": false,
     "bundled": false,
-    "defaultSize": 16,
+    "defaultSize": 18,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1021,7 +1076,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.04
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type markup syntax..."
   },
   {
     "id": "emote-mono",
@@ -1058,7 +1115,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.01
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "gamefont",
@@ -1072,7 +1130,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Games & Interactive",
     "featured": false,
     "bundled": false,
-    "defaultSize": 20,
+    "defaultSize": 24,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1095,7 +1153,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.01
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type game inputs (WASD / moves)..."
   },
   {
     "id": "snake-ttf",
@@ -1109,7 +1169,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Games & Interactive",
     "featured": false,
     "bundled": false,
-    "defaultSize": 22,
+    "defaultSize": 24,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1132,7 +1192,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.04
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type snake moves (wasd)..."
   },
   {
     "id": "fontemon",
@@ -1146,7 +1208,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Games & Interactive",
     "featured": false,
     "bundled": false,
-    "defaultSize": 28,
+    "defaultSize": 32,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1169,7 +1231,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.01
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type a/b or adventure inputs..."
   },
   {
     "id": "hexagone",
@@ -1183,7 +1247,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Math & Visual",
     "featured": false,
     "bundled": false,
-    "defaultSize": 20,
+    "defaultSize": 24,
     "fontKerning": "none",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1206,7 +1270,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.01
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type hex grid commands..."
   },
   {
     "id": "kut-mono-swatch",
@@ -1243,7 +1309,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.35
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "tokenizer-mono",
@@ -1265,10 +1332,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Prompt",
-                "text": "Tokenization splits words like\nanthropomorphic and OpenType into\nsubword chunks."
-          }
+      {
+        "label": "Prompt",
+        "text": "Tokenization splits words like\nanthropomorphic and OpenType into\nsubword chunks."
+      }
     ],
     "stats": {
       "sizeBytes": 1038460,
@@ -1280,7 +1347,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 4.04
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "delve-sans",
@@ -1302,10 +1370,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Buzzwords",
-                "text": "Let's delve into this tapestry! It's a\ntestament to robust, pivotal,\nmultifaceted innovation."
-          }
+      {
+        "label": "Buzzwords",
+        "text": "Let's delve into this tapestry! It's a\ntestament to robust, pivotal,\nmultifaceted innovation."
+      }
     ],
     "stats": {
       "sizeBytes": 176196,
@@ -1317,7 +1385,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.35
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "geist-proof",
@@ -1331,7 +1401,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Writing & AI",
     "featured": false,
     "bundled": false,
-    "defaultSize": 17,
+    "defaultSize": 18,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1339,10 +1409,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Proofread",
-                "text": "Teh quick brown fox jumped over the\nthe lazy dog  with  double spaces and\nrecieve."
-          }
+      {
+        "label": "Proofread",
+        "text": "Teh quick brown fox jumped over the\nthe lazy dog  with  double spaces and\nrecieve."
+      }
     ],
     "stats": {
       "sizeBytes": 2470576,
@@ -1354,7 +1424,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.51
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type text to proofread..."
   },
   {
     "id": "geist-auto",
@@ -1368,7 +1440,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Writing & AI",
     "featured": false,
     "bundled": false,
-    "defaultSize": 17,
+    "defaultSize": 18,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1376,10 +1448,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Autocorrect",
-                "text": "teh quick brown fox cant beleive how\nrecieve and seperate auto-fix."
-          }
+      {
+        "label": "Autocorrect",
+        "text": "teh quick brown fox cant beleive how\nrecieve and seperate auto-fix."
+      }
     ],
     "stats": {
       "sizeBytes": 2222184,
@@ -1391,7 +1463,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.73
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type text for OpenType autocomplete..."
   },
   {
     "id": "sans-spam",
@@ -1413,10 +1487,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Spam Email",
-                "text": "URGENT! Congratulations, you won a\nFREE prize! Click here now to claim\nyour wire transfer."
-          }
+      {
+        "label": "Spam Email",
+        "text": "URGENT! Congratulations, you won a\nFREE prize! Click here now to claim\nyour wire transfer."
+      }
     ],
     "stats": {
       "sizeBytes": 144360,
@@ -1428,7 +1502,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.03
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "sfw-sans",
@@ -1450,10 +1526,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Clean Mode",
-                "text": "What the hell, this damn font censors\ncrap automatically!"
-          }
+      {
+        "label": "Clean Mode",
+        "text": "What the hell, this damn font censors\ncrap automatically!"
+      }
     ],
     "stats": {
       "sizeBytes": 151436,
@@ -1465,7 +1541,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.41
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "childsafe",
@@ -1487,10 +1565,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Filter Test",
-                "text": "Keep every message friendly, even when\nsomeone types damn or hell."
-          }
+      {
+        "label": "Filter Test",
+        "text": "Keep every message friendly, even when\nsomeone types damn or hell."
+      }
     ],
     "stats": {
       "sizeBytes": 214648,
@@ -1509,7 +1587,9 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 0.24
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "geist-meow",
@@ -1531,10 +1611,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Meow",
-                "text": "Hello world! This serious enterprise\ndocument is actually a cat."
-          }
+      {
+        "label": "Meow",
+        "text": "Hello world! This serious enterprise\ndocument is actually a cat."
+      }
     ],
     "stats": {
       "sizeBytes": 123116,
@@ -1553,7 +1633,9 @@ export const FONT_CATALOG: FontEntry[] = [
         }
       ],
       "shapeMs": 0.22
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "silent-letters",
@@ -1567,7 +1649,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Language & Fun",
     "featured": false,
     "bundled": false,
-    "defaultSize": 20,
+    "defaultSize": 22,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1575,10 +1657,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Silent Words",
-                "text": "The honest knight knew subtle\npsychology on the autumn island while\nwhistling."
-          }
+      {
+        "label": "Silent Words",
+        "text": "The honest knight knew subtle\npsychology on the autumn island while\nwhistling."
+      }
     ],
     "stats": {
       "sizeBytes": 62400,
@@ -1590,7 +1672,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.25
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type words with silent letters (knight, island)..."
   },
   {
     "id": "millennial-sans",
@@ -1612,10 +1696,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Vibes",
-                "text": "No cap, this font is literally iconic\nand living rent free in my head."
-          }
+      {
+        "label": "Vibes",
+        "text": "No cap, this font is literally iconic\nand living rent free in my head."
+      }
     ],
     "stats": {
       "sizeBytes": 113280,
@@ -1627,7 +1711,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 0,
       "fvarAxes": [],
       "shapeMs": 0.13
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "sans-claus",
@@ -1649,10 +1735,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Holiday",
-                "text": "Merry Christmas! Ho ho ho from Santa,\nreindeer, snow, and gifts."
-          }
+      {
+        "label": "Holiday",
+        "text": "Merry Christmas! Ho ho ho from Santa,\nreindeer, snow, and gifts."
+      }
     ],
     "stats": {
       "sizeBytes": 102028,
@@ -1664,7 +1750,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.02
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "recall-type",
@@ -1678,7 +1766,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Writing & AI",
     "featured": false,
     "bundled": false,
-    "defaultSize": 18,
+    "defaultSize": 20,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1686,10 +1774,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Brand Copy",
-                "text": "I am picking a color for the Paperfox\nlogo with warm, friendly copy."
-          }
+      {
+        "label": "Brand Copy",
+        "text": "I am picking a color for the Paperfox\nlogo with warm, friendly copy."
+      }
     ],
     "stats": {
       "sizeBytes": 39576,
@@ -1701,7 +1789,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.08
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type a prompt to test recall..."
   },
   {
     "id": "etymoji",
@@ -1715,7 +1805,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Language & Fun",
     "featured": false,
     "bundled": false,
-    "defaultSize": 18,
+    "defaultSize": 22,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1723,10 +1813,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Etymology",
-                "text": "Philosophy, democracy, restaurant,\nwater, sky, and algorithm all came\nfrom different tongues."
-          }
+      {
+        "label": "Etymology",
+        "text": "Philosophy, democracy, restaurant,\nwater, sky, and algorithm all came\nfrom different tongues."
+      }
     ],
     "stats": {
       "sizeBytes": 2388072,
@@ -1738,7 +1828,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.1
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type words to see emoji etymology..."
   },
   {
     "id": "color-coded",
@@ -1775,7 +1867,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.29
-    }
+    },
+    "inputMode": "inline"
   },
   {
     "id": "inbox-sans",
@@ -1797,10 +1890,10 @@ export const FONT_CATALOG: FontEntry[] = [
     "defaultVariations": {},
     "axisLabels": {},
     "presets": [
-          {
-                "label": "Inbox",
-                "text": "URGENT: Please review the Q4 deck ASAP\nbefore Friday 5pm. FYI attached\ninvoice."
-          }
+      {
+        "label": "Inbox",
+        "text": "URGENT: Please review the Q4 deck ASAP\nbefore Friday 5pm. FYI attached\ninvoice."
+      }
     ],
     "stats": {
       "sizeBytes": 183248,
@@ -1812,7 +1905,9 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 1,
       "fvarAxes": [],
       "shapeMs": 0.67
-    }
+    },
+    "inputMode": "inline",
+    "wordWrap": true
   },
   {
     "id": "poetry-kitab",
@@ -1826,7 +1921,7 @@ export const FONT_CATALOG: FontEntry[] = [
     "category": "Language & Fun",
     "featured": false,
     "bundled": false,
-    "defaultSize": 22,
+    "defaultSize": 24,
     "fontKerning": "normal",
     "writingMode": "horizontal-tb",
     "textOrientation": "mixed",
@@ -1849,6 +1944,8 @@ export const FONT_CATALOG: FontEntry[] = [
       "cpalPalettes": 2,
       "fvarAxes": [],
       "shapeMs": 0.1
-    }
+    },
+    "inputMode": "staged",
+    "inputPlaceholder": "Type poetic verse..."
   }
 ];
